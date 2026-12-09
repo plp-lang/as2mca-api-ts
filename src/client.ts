@@ -1771,6 +1771,12 @@ export class Client {
         "@AllowTimestampMilliseconds": params.allowTimestampMilliseconds ?? true,
         "@RowsLimit": params.rowsLimit ?? 10,
         "@OrderBy": params.orderBy,
+        CollectionFilter: params.collectionFilter
+          ? { "@CollectionID": params.collectionFilter }
+          : undefined,
+        ClassFilter: params.classFilter
+          ? { ClassInfo: { "@ClassID": params.classFilter } }
+          : undefined,
         AdditionalFilterBind: params.additionalFilterBindClause
           ? { "@Clause": params.additionalFilterBindClause }
           : undefined,
@@ -1811,6 +1817,12 @@ export class Client {
         "@SessionID": sessionId,
         "@ViewShortName": params.viewShortName,
         "@ClassID": params.classId,
+        CollectionFilter: params.collectionFilter
+          ? { "@CollectionID": params.collectionFilter }
+          : undefined,
+        ClassFilter: params.classFilter
+          ? { ClassInfo: { "@ClassID": params.classFilter } }
+          : undefined,
         AdditionalFilterBind: params.additionalFilterBindClause
           ? { "@Clause": params.additionalFilterBindClause }
           : undefined,

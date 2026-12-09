@@ -804,6 +804,10 @@ export interface ViewDataGetCancelable {
   "@RowsLimit"?: number;
   /** Сортировка по колонке (опционально, например, `"C_2 ASC"`). */
   "@OrderBy"?: string;
+  /** Фильтр по коллекции. */
+  CollectionFilter?: CollectionFilter;
+  /** Фильтр по классу. */
+  ClassFilter?: ClassFilter;
   /** Дополнительный фильтр (опционально). */
   AdditionalFilterBind?: AdditionalFilterBind;
   /** Фильтр по объекту (опционально). */
@@ -823,12 +827,32 @@ export interface ViewDataCountGetCancelable {
   "@ViewShortName": string;
   /** Короткое имя ТБП. */
   "@ClassID": string;
+  /** Фильтр по коллекции. */
+  CollectionFilter?: CollectionFilter;
+  /** Фильтр по классу. */
+  ClassFilter?: ClassFilter;
   /** Дополнительный фильтр (опционально). */
   AdditionalFilterBind?: AdditionalFilterBind;
   /** Фильтр по объекту (опционально). */
   ObjectFilter?: ObjectFilter;
   /** Пользовательский фильтр (опционально). */
   UserFilter?: UserFilter;
+}
+
+/**
+ * Фильтр по коллекции.
+ * @category XML
+ */
+export interface CollectionFilter {
+  "@CollectionID": string
+}
+
+/**
+ * Фильтр по классу.
+ * @category XML
+ */
+export interface ClassFilter {
+  ClassInfo?: ClassInfo
 }
 
 /**

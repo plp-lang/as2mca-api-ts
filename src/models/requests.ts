@@ -177,6 +177,10 @@ export interface ViewDataGetCancelable {
   rowsLimit?: number;
   /** Сортировка по колонке (опционально, например, `"C_2 ASC"`). */
   orderBy?: string;
+  /** Фильтр по коллекции (опционально). */
+  collectionFilter?: string;
+  /** Фильтр по классу (опционально). */
+  classFilter?: string;
   /** Дополнительный фильтр (опционально). */
   additionalFilterBindClause?: string;
   /** Фильтр по объекту (опционально). */
@@ -197,6 +201,10 @@ export interface ViewDataCountGetCancelable {
   viewShortName: string;
   /** Короткое имя ТБП. */
   classId: string;
+  /** Фильтр по коллекции (опционально). */
+  collectionFilter?: string;
+  /** Фильтр по классу (опционально). */
+  classFilter?: string;
   /** Дополнительный фильтр (опционально). */
   additionalFilterBindClause?: string;
   /** Фильтр по объекту (опционально). */
