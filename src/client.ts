@@ -36,6 +36,7 @@ import type {
   Object,
   Control,
   SystemContextInfo,
+  ViewDataCountGetCancelable,
 } from "./models";
 import type { xml } from ".";
 
@@ -1784,6 +1785,44 @@ export class Client {
     return normalizeArray(columns.Row).map((v) =>
       normalizeArray(v.RowItem).map((v) => ({ columnName: v["@ColumnName"], value: v["@Value"] })),
     );
+  }
+
+  /**
+   * Получает кол-во данных представления (табличные данные).
+   *
+   * @category Method
+   * @param params - Параметры запроса ViewDataCountGetCancelable.
+   * @returns Кол-во строк.
+   *
+   * @throws {ApiError|HttpError|XmlSerializeError|XmlDeserializeError|UnexpectedResponseError}
+   * Возможные ошибки:
+   * - {@link ApiError}: Если сессия уже неактивна или невалидна
+   * - {@link HttpError}: При сетевых проблемах
+   * - {@link XmlSerializeError}: При ошибке сериализации запроса
+   * - {@link XmlDeserializeError}: Если ответ не удалось разобрать
+   * - {@link UnexpectedResponseError}: Если структура ответа не соответствует ожидаемой
+   */
+  public async viewDataCountGetCancelable(sessionId: string, params: ViewDataCountGetCancelable): Promise<number> {
+    const and = params.userFilter?.and?.map(buildFilter);
+    const or = params.userFilter?.or?.map(buildFilter);
+
+    const data = await this.api("CountCancelable", {
+      ViewDataCountGetCancelable: {
+        "@SessionID": sessionId,
+        "@ViewShortName": params.viewShortName,
+        "@ClassID": params.classId,
+        AdditionalFilterBind: params.additionalFilterBindClause
+          ? { "@Clause": params.additionalFilterBindClause }
+          : undefined,
+        ObjectFilter: params.objectIdFilter ? { "@ObjectID": params.objectIdFilter } : undefined,
+        UserFilter: {
+          "@ExtraFilter": params.extraFilter,
+          AND: and,
+          OR: or,
+        },
+      },
+    });
+    return Number(data["@Value"]);
   }
 
   //====================================================================================================================

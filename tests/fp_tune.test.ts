@@ -123,6 +123,14 @@ describe("Создать и удалить экземпляр ::[FP_TUNE]", () =
   test("Проверяем наличие созданого тестового экземпляра", async () => {
     const { client, sessionId } = ctx;
 
+    const count = await client.viewDataCountGetCancelable(sessionId, {
+      classId: CLASS_SHORT_NAME,
+      viewShortName: VIEW_SHORT_NAME,
+      objectIdFilter: OBJECT_ID,
+    })
+    expect(count).toBeNumber();
+    expect(count).toBe(1);
+    
     const data = await client.viewDataGetCancelable(sessionId, {
       classId: CLASS_SHORT_NAME,
       viewShortName: VIEW_SHORT_NAME,

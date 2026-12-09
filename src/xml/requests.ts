@@ -66,6 +66,7 @@ export type RequestBody =
   | { MethodExecute: MethodExecute }
   | { MethodEnd: MethodEnd }
   | { ViewDataGetCancelable: ViewDataGetCancelable }
+  | { ViewDataCountGetCancelable: ViewDataCountGetCancelable }
   | { ViewColumnsGet: ViewColumnsGet }
   | { ClassViewsGet: ClassViewsGet }
   | { GuidesGet: GuidesGet }
@@ -803,6 +804,25 @@ export interface ViewDataGetCancelable {
   "@RowsLimit"?: number;
   /** Сортировка по колонке (опционально, например, `"C_2 ASC"`). */
   "@OrderBy"?: string;
+  /** Дополнительный фильтр (опционально). */
+  AdditionalFilterBind?: AdditionalFilterBind;
+  /** Фильтр по объекту (опционально). */
+  ObjectFilter?: ObjectFilter;
+  /** Пользовательский фильтр (опционально). */
+  UserFilter?: UserFilter;
+}
+
+/**
+ * Запрос на кол-во данных представления с возможностью отмены.
+ * @category XML
+ */
+export interface ViewDataCountGetCancelable {
+  /** Идентификатор сессии. */
+  "@SessionID": string;
+  /** Короткое имя представления. */
+  "@ViewShortName": string;
+  /** Короткое имя ТБП. */
+  "@ClassID": string;
   /** Дополнительный фильтр (опционально). */
   AdditionalFilterBind?: AdditionalFilterBind;
   /** Фильтр по объекту (опционально). */

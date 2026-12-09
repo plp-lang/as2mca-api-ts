@@ -187,6 +187,26 @@ export interface ViewDataGetCancelable {
   userFilter?: UserFilter;
 }
 
+
+/**
+ * Запрос на кол-во данных представления с возможностью отмены.
+ * @category model
+ */
+export interface ViewDataCountGetCancelable {
+  /** Короткое имя представления. */
+  viewShortName: string;
+  /** Короткое имя ТБП. */
+  classId: string;
+  /** Дополнительный фильтр (опционально). */
+  additionalFilterBindClause?: string;
+  /** Фильтр по объекту (опционально). */
+  objectIdFilter?: string;
+  /** Дополнительный фильтр SQL (опционально). */
+  extraFilter?: string;
+  /** Дополнительные фильтры по колонкам (опционально). */
+  userFilter?: UserFilter;
+}
+
 /**
  * @category model
  */

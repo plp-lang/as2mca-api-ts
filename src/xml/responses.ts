@@ -58,6 +58,7 @@ export type ResponseBody =
   | { ObjectClassAndArchiveKey: ObjectClassAndArchiveKey }
   | { LockResult: LockResult }
   | { ViewData: ViewData }
+  | { CountCancelable: CountCancelable }
   | { Columns: Columns }
   | { Views: Views }
   | { Guides: Guides }
@@ -715,6 +716,14 @@ export interface MethodFrame {
 export interface ViewData {
   /** Массив строк (может быть пустым). */
   Row?: Row | Row[];
+}
+
+/**
+ * Кол-во данных в представлении.
+ * @category XML
+ */
+export interface CountCancelable {
+  "@Value": string
 }
 
 /**
