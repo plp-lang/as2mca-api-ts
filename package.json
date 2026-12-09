@@ -66,11 +66,11 @@
     "tough-cookie": "^6.1.0"
   },
   "devDependencies": {
-    "@logtape/logtape": "^2.4.2",
-    "@logtape/pretty": "^2.4.2",
+    "@logtape/logtape": "^2.4.3",
+    "@logtape/pretty": "^2.4.3",
     "@types/bun": "^1.4.5",
     "bunup": "^0.16.32",
-    "oxlint": "^1.94.0",
+    "oxlint": "^1.97.0",
     "typescript": "^7.0.2"
   }
 }
