@@ -55,7 +55,7 @@ export class FetchHttpAdapter implements HttpAdapter {
 
   /**
    * Выполняет POST-запрос на /api с XML-телом.
-   * Устанавливает Content-Type: text/xml; charset=utf-8.
+   * Передаёт заголовки, полученные от клиента, включая `Content-Type`.
    * @param url - Полный URL.
    * @param body - XML-строка запроса.
    * @param headers - Дополнительные заголовки.

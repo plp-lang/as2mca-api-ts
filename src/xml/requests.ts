@@ -3,11 +3,13 @@
  * @category XML
  */
 export type Request = {
+  /** XML-декларация запроса. */
   "?xml": {
     "@version": "1.0";
     "@encoding": "UTF-8";
     "@standalone": "yes";
   };
+  /** Команда внутри `<Request>`. Сервер выполняет только первую команду. */
   Request: RequestBody;
 };
 
@@ -340,7 +342,7 @@ export interface EmbeddedInteractionRequiredCheck {
 export interface EmbeddedInteractionGetResource {
   /** Идентификатор сессии. */
   "@SessionID": string;
-  /** Тип ошибки ресурса. */
+  /** Тип ответа при ошибке. */
   "@ErrorResponseType"?: string;
 }
 
@@ -356,7 +358,7 @@ export interface EmbeddedInteractionPost {
 }
 
 /**
- * Получние сообщение из WebView-модуля.
+ * Получение сообщения из WebView-модуля.
  * @category XML
  */
 export interface EmbeddedInteractionGet {
@@ -482,7 +484,7 @@ export interface ClassInfo {
 export interface ClassesGet {
   /** Идентификатор сессии. */
   "@SessionID": string;
-  /** Массив объектов (может быть один или несколько). */
+  /** Классы, сведения о которых нужно получить. */
   ClassInfo: ClassInfo | ClassInfo[];
 }
 
@@ -516,7 +518,7 @@ export interface GuidesGroupsGet {
 }
 
 /**
- * Запрос списка типов системы.
+ * Запрос списка типов системы без справочников.
  * @category XML
  */
 export interface TypesGet {
@@ -645,9 +647,9 @@ export interface MethodValidate {
   "@SessionID": string;
   /** Идентификатор операции. */
   "@MethodID": string;
-  /** Тип валидации. */
+  /** Тип события валидации. Поддерживается `VALIDATE`. */
   "@Type": ValidateType;
-  /** Значение переменной P_INFO. */
+  /** Значение переменной `P_INFO`. */
   "@Info": string;
   /** Флаг подтверждения транзакции. */
   "@DoCommit": boolean;
@@ -661,6 +663,10 @@ export interface MethodValidate {
   PLPCallParameters: PLPCallParameter;
 }
 
+/**
+ * Тип события в запросе `MethodValidate`.
+ * @category XML
+ */
 export type ValidateType = "VALIDATE";
 
 /**
@@ -751,7 +757,7 @@ export interface PLPCallParameters {
 }
 
 /**
- * Параметры PLP-вызововов
+ * Контейнер параметров PLP-вызова.
  * @category XML
  */
 export type PLPCallParameter = {
@@ -844,6 +850,7 @@ export interface ViewDataCountGetCancelable {
  * @category XML
  */
 export interface CollectionFilter {
+  /** Идентификатор коллекции. */
   "@CollectionID": string
 }
 
@@ -852,6 +859,7 @@ export interface CollectionFilter {
  * @category XML
  */
 export interface ClassFilter {
+  /** Класс, по которому выполняется фильтрация. */
   ClassInfo?: ClassInfo
 }
 
@@ -914,11 +922,11 @@ export type Filter =
  * @category XML
  */
 export interface UserFilter {
-  /** Дополнительный фильтр (опционально). */
+  /** Дополнительное условие фильтрации. */
   "@ExtraFilter"?: string;
-  /** Логический оператор "AND" (опционально). */
+  /** Условия, объединённые логическим `AND`. */
   AND?: Filter | Filter[];
-  // /** Логический оператор "OR" (опционально). */
+  /** Условия, объединённые логическим `OR`. */
   OR?: Filter | Filter[];
 }
 
