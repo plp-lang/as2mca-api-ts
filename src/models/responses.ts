@@ -47,7 +47,7 @@ export interface CoreInfo {
   revision: string;
   /** Версия сервера приложений. */
   asVersion: string;
-  /** Дата сборки сервера приложений. */
+  /** Дата сборки сервера приложений в формате `dd/MM/yyyy HH:mm:ss`. */
   asWarDate: string;
 }
 
@@ -131,7 +131,7 @@ export interface State {
   id: string;
   /** Название состояния. */
   name: string;
-  /** Индекс использования. */
+  /** `"1"`, если фильтр класса поддерживает проверку на `NULL`, иначе `"0"`. */
   indexUse: string;
 }
 
@@ -180,6 +180,7 @@ export interface Class {
 }
 
 /**
+ * Тип справочника.
  * @category model
  */
 export type BaseClassID = "STRUCTURE";
@@ -341,7 +342,7 @@ export interface ControlState {
  * @category model
  */
 export interface MethodResult {
-  /** Результат операции (число, может отсутствовать). */
+  /** Возвращаемое значение операции в виде строки. */
   value?: string;
   /** Состояния элементов. */
   controlsStates: ControlState[];
@@ -376,7 +377,7 @@ export interface Control {
   position: string;
   /** Имя для валидации. */
   validateName: string;
-  /** Идентификатор родительского элемента (может отсутствовать). */
+  /** Идентификатор родительского элемента. Пустой `@ParentID` становится `undefined`. */
   parentId?: string;
   /** ТБП значения (опционально). */
   classId?: string;
@@ -536,7 +537,7 @@ export type Align = "0" | "1" | "2";
 export type Invisible = "0" | "1" | "2";
 
 /**
- * Логирование.
+ * Код логирования: `0` отключает логирование, `1` включает его.
  * @category model
  */
 export type Logging = "0" | "1" | "D";
@@ -548,6 +549,6 @@ export type Logging = "0" | "1" | "D";
 export interface RowItem {
   /** Имя колонки. */
   columnName: string;
-  /** Значение. */
+  /** Строковое значение колонки. */
   value: string;
 }

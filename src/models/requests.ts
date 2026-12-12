@@ -45,7 +45,7 @@ export interface MethodValidateDefault {
   info?: string;
   /** Флаг подтверждения транзакции. */
   doCommit?: boolean;
-  /** Строка с идентификаторами объектов через запятую (например, "1,2,3"). */
+  /** Идентификаторы объектов. В XML клиент передаёт их через запятую. */
   objectId?: string[];
   /** Короткое имя ТБП. */
   classId: string;
@@ -70,7 +70,7 @@ export interface MethodValidateDefault {
 export interface MethodValidate {
   /** Идентификатор операции. */
   methodId: string;
-  /** Тип валидации. */
+  /** Тип события валидации. Поддерживается `VALIDATE`. */
   type?: ValidateType;
   /** Значение переменной P_INFO. */
   info: string;
@@ -87,6 +87,7 @@ export interface MethodValidate {
 }
 
 /**
+ * Тип события в запросе `MethodValidate`.
  * @category model
  */
 export type ValidateType = "VALIDATE";
@@ -118,7 +119,7 @@ export interface PLPVariable {
 export interface PLPParameter {
   /** Идентификатор операции. */
   methodId: string;
-  /** Имя переменной. */
+  /** Имя параметра. */
   name: string;
 }
 
@@ -169,11 +170,11 @@ export interface ViewDataGetCancelable {
   viewShortName: string;
   /** Короткое имя ТБП. */
   classId: string;
-  /** Подсказка для оптимизатора (например, "FIRST_ROWS"). */
+  /** Подсказка для оптимизатора. По умолчанию `FIRST_ROWS`. */
   hint?: string;
-  /** Разрешить миллисекунды в метках времени. */
+  /** Разрешить миллисекунды в метках времени. По умолчанию `true`. */
   allowTimestampMilliseconds?: boolean;
-  /** Лимит строк (опционально). */
+  /** Максимальное число строк. По умолчанию 10. */
   rowsLimit?: number;
   /** Сортировка по колонке (опционально, например, `"C_2 ASC"`). */
   orderBy?: string;
@@ -216,10 +217,13 @@ export interface ViewDataCountGetCancelable {
 }
 
 /**
+ * Пользовательский фильтр по колонкам представления.
  * @category model
  */
 export type UserFilter = {
+  /** Условия, которые должны выполняться одновременно. */
   and?: Filter[];
+  /** Условия, из которых должно выполняться хотя бы одно. */
   or?: Filter[];
 };
 

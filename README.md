@@ -45,6 +45,7 @@
 
 ## Полезные ссылки
 
+- [Справочник по XML-протоколу и поддержке команд в TypeScript](docs/protocol.md)
 - Библиотека на [npmjs.com](https://www.npmjs.com/package/as2mca-api)
 - Альтернативная реализация на **Rust**: [crates.io](https://crates.io/crates/as2mca-api) | [source](https://github.com/plp-lang/as2mca-api-rs)
 

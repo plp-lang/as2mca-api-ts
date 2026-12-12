@@ -5,11 +5,13 @@ import type { ControlsStates } from "./requests";
  * @category XML
  */
 export interface Response {
+  /** XML-декларация ответа. */
   "?xml": {
     "@version": "1.0";
     "@encoding": "UTF-8";
     "@standalone": "yes";
   };
+  /** Результат команды внутри `<Response>`. */
   Response: ResponseBody;
 }
 
@@ -68,11 +70,13 @@ export type ResponseBody =
   | { DebugText: DebugText };
 
 /**
+ * Все ключи вариантов объединения `T`.
  * @category Utility
  */
 export type KeysOfUnion<T> = T extends any ? keyof T : never;
 
 /**
+ * Имена элементов, предусмотренных типом `ResponseBody`.
  * @category Utility
  */
 export type ResponseKey = KeysOfUnion<ResponseBody>;
@@ -100,9 +104,9 @@ export type Done = "";
  * @category XML
  */
 export interface Error {
-  /** Текст ошибки. */
+  /** Сообщение об ошибке. Если значение не задано, сервер передаёт пустую строку. */
   "@Text": string;
-  /** Детали. */
+  /** Подробности ошибки, если их добавил сервер. Тип требует наличия элемента. */
   ServerErrorInfo: ServerErrorInfo;
 }
 
@@ -111,7 +115,7 @@ export interface Error {
  * @category XML
  */
 export interface ServerErrorInfo {
-  /** Текст ошибки. */
+  /** Текст серверной ошибки. Если значение не задано, сервер передаёт пустую строку. */
   "@Text": string;
 }
 
@@ -124,7 +128,7 @@ export interface ServerErrorInfo {
  * @category XML
  */
 export interface Session {
-  /** Идентификатор сессии. */
+  /** Идентификатор открытой сессии. Если значение не задано, сервер передаёт пустую строку. */
   "@ID": string;
   /** Имя отладочного канала. */
   "@DebugPipeName": string;
@@ -175,7 +179,7 @@ export interface UserProfileProperty {
  * @category XML
  */
 export interface CheckResult {
-  /** true, если условие выполнено. */
+  /** Результат проверки. Возможные значения зависят от команды. */
   "@Value": string;
 }
 
@@ -188,7 +192,7 @@ export interface CheckResult {
  * @category XML
  */
 export interface ProtocolInfo {
-  /** Версия протокола (например, "9.54"). */
+  /** Версия XML-протокола из настроек сервера, например `9.54`. */
   "@Version": string;
 }
 
@@ -218,7 +222,7 @@ export interface CoreInfo {
   "@Revision": string;
   /** Версия сервера приложений. */
   "@ASVersion": string;
-  /** Дата сборки сервера приложений. */
+  /** Дата сборки сервера приложений в формате `dd/MM/yyyy HH:mm:ss`. */
   "@ASWARDate": string;
 }
 
@@ -278,6 +282,7 @@ export interface OptionInfo {
  * @category XML
  */
 export interface SystemInfo {
+  /** Значение системного параметра. */
   "@Value": string;
 }
 
@@ -286,6 +291,7 @@ export interface SystemInfo {
  * @category XML
  */
 export interface Limit {
+  /** Значение системного лимита. */
   "@Value": string;
 }
 
@@ -294,6 +300,7 @@ export interface Limit {
  * @category XML
  */
 export interface Attribute {
+  /** Значение атрибута системного контекста. */
   "@Value": string;
 }
 
@@ -302,6 +309,7 @@ export interface Attribute {
  * @category XML
  */
 export interface Application {
+  /** Имя приложения. */
   "@Name": string;
 }
 
@@ -310,14 +318,16 @@ export interface Application {
  * @category XML
  */
 export interface HelpSystemInfo {
+  /** Количество элементов в справочной системе в виде строки. */
   "@ItemsCount": string;
 }
 
 /**
- * URL-адрес ресурса WebView модуля.
+ * Адрес отдельного запроса для передачи данных.
  * @category XML
  */
 export interface StreamData {
+  /** URL для получения данных, например ресурса WebView-модуля. */
   "@URL": string;
 }
 
@@ -417,7 +427,7 @@ export interface State {
   "@ID": string;
   /** Название состояния. */
   "@Name": string;
-  /** Индекс использования. */
+  /** `"1"`, если фильтр класса поддерживает проверку на `NULL`, иначе `"0"`. */
   "@IndexUse": string;
 }
 
@@ -681,7 +691,7 @@ export interface Validate {
  * @category XML
  */
 export interface MethodResult {
-  /** Результат операции (число, может отсутствовать). */
+  /** Возвращаемое значение операции в виде строки. */
   "@Value"?: string;
   /** Состояния элементов (может быть один или несколько). */
   ControlsStates?: ControlsStates;
@@ -723,6 +733,7 @@ export interface ViewData {
  * @category XML
  */
 export interface CountCancelable {
+  /** Число строк в представлении в виде строки. */
   "@Value": string
 }
 
@@ -742,7 +753,7 @@ export interface Row {
 export interface RowItem {
   /** Имя колонки. */
   "@ColumnName": string;
-  /** Значение. */
+  /** Строковое значение колонки. */
   "@Value": string;
 }
 
@@ -823,7 +834,7 @@ export type Align = "0" | "1" | "2";
 export type Invisible = "0" | "2";
 
 /**
- * Логирование.
+ * Код логирования. Значение `0` отключает логирование.
  * @category XML
  */
 export type Logging = "0" | "D";
@@ -945,7 +956,7 @@ export interface Class {
   "@ID": string;
   /** Полное имя. */
   "@Name": string;
-  /** Базовый ТБП. */
+  /** Идентификатор базового ТБП. Если значение не задано, сервер передаёт пустую строку. */
   "@BaseClassID": BaseClassID;
   /** Идентификатор сущности. */
   "@EntityID": string;
@@ -971,6 +982,7 @@ export interface Class {
   "@GroupID"?: string;
 }
 /**
+ * Тип справочника.
  * @category XML
  */
 export type BaseClassID = "STRUCTURE";

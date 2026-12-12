@@ -3,7 +3,9 @@
  * @category Error
  */
 export class HttpError extends Error {
+  /** HTTP-статус ответа. */
   public readonly code: number;
+  /** Адрес запроса, если он известен. */
   public readonly url?: string;
 
   /**
@@ -29,6 +31,7 @@ export class HttpError extends Error {
  * @category Error
  */
 export class ApiError extends Error {
+  /** Дополнительное сообщение из `ServerErrorInfo/@Text`. */
   public readonly details: string;
 
   /**
@@ -52,10 +55,11 @@ export class ApiError extends Error {
  * @category Error
  */
 export class UnexpectedResponseError extends Error {
+  /** Исходное тело ответа без ожидаемого элемента. */
   public readonly actual: string;
 
   /**
-   * @param actual - Содержимое ответа, которое не удалось распарсить.
+   * @param actual - Исходное тело ответа.
    * @param options - Дополнительные параметры ошибки.
    */
   constructor(actual: string, options?: ErrorOptions) {
