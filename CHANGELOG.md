@@ -2,6 +2,19 @@
 
 Формат основан на [Keep a Changelog](https://keepachangelog.com/ru/1.0.0/)
 
+## [0.5.0] - 2026-12-14
+
+### Добавлено
+
+- Метод `viewDataCountGetCancelable` для получения количества строк в представлении с учётом фильтров [@Falldot].
+- Опциональные параметры `collectionFilter` и `classFilter` для фильтрации по коллекции и классу в методах `viewDataGetCancelable` и `viewDataCountGetCancelable` [@Falldot].
+- [Справочник по XML-протоколу 2MCA и поддержке команд в TypeScript](docs/protocol.md) [@Falldot].
+
+### Изменено
+
+- Уточнены описания параметров, типов и ошибок в документации кода [@Falldot].
+- Обновлены зависимости для разработки: `@logtape/logtape`, `@logtape/pretty` и `oxlint` [@Falldot].
+
 ## [0.4.0] - 2026-11-24
 
 ### Добавлено
