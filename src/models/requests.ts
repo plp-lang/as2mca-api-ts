@@ -192,7 +192,6 @@ export interface ViewDataGetCancelable {
   userFilter?: UserFilter;
 }
 
-
 /**
  * Запрос на кол-во данных представления с возможностью отмены.
  * @category model

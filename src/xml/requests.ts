@@ -851,7 +851,7 @@ export interface ViewDataCountGetCancelable {
  */
 export interface CollectionFilter {
   /** Идентификатор коллекции. */
-  "@CollectionID": string
+  "@CollectionID": string;
 }
 
 /**
@@ -860,7 +860,7 @@ export interface CollectionFilter {
  */
 export interface ClassFilter {
   /** Класс, по которому выполняется фильтрация. */
-  ClassInfo?: ClassInfo
+  ClassInfo?: ClassInfo;
 }
 
 /**

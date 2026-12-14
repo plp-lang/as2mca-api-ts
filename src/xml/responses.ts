@@ -734,7 +734,7 @@ export interface ViewData {
  */
 export interface CountCancelable {
   /** Число строк в представлении в виде строки. */
-  "@Value": string
+  "@Value": string;
 }
 
 /**

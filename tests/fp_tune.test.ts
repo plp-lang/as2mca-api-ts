@@ -126,16 +126,16 @@ describe("Создать и удалить экземпляр ::[FP_TUNE]", () =
 
     // Получаем колонки представления
     const columns = await client.viewColumnsGet(sessionId, VIEW_ID);
-    
+
     // Считаем кол-во экземпляров по ID
     const count = await client.viewDataCountGetCancelable(sessionId, {
       classId: CLASS_SHORT_NAME,
       viewShortName: VIEW_SHORT_NAME,
       objectIdFilter: OBJECT_ID,
-    })
+    });
     expect(count).toBeNumber();
     expect(count).toBe(1);
-    
+
     // Получаем созданый экземпляр по ID
     const data = await client.viewDataGetCancelable(sessionId, {
       classId: CLASS_SHORT_NAME,
@@ -148,22 +148,24 @@ describe("Создать и удалить экземпляр ::[FP_TUNE]", () =
 
     // Получаем ссылку на значения параметра
     let value_ref = data[0]?.find((v) => v.columnName === "REF5")?.value;
-    
+
     // Находим колоку "Значения настройки" и class_id её значений
     const target_class_id = columns.find((v) => v.alias === "VALUES")?.targetClassId as string;
-    
+
     // Получаем список представлений для структуры "Настройки. Значения"
-    const fp_tune_val_views = await client.classViewsGet(sessionId, target_class_id)
-    
+    const fp_tune_val_views = await client.classViewsGet(sessionId, target_class_id);
+
     // Получаем представление по умолчанию или единственное представление
-    const fp_tune_val_view = (fp_tune_val_views.length === 1 ? fp_tune_val_views[0] : fp_tune_val_views.find((v) => v.isDefault)) as View;
+    const fp_tune_val_view = (
+      fp_tune_val_views.length === 1 ? fp_tune_val_views[0] : fp_tune_val_views.find((v) => v.isDefault)
+    ) as View;
 
     const values = await client.viewDataGetCancelable(sessionId, {
       classId: target_class_id,
       viewShortName: fp_tune_val_view.shortName,
-      collectionFilter: value_ref
+      collectionFilter: value_ref,
     });
-    expect(values[0]?.filter((v) => v.columnName === "C_1")[0]?.value === "Да").toBeTrue()
+    expect(values[0]?.filter((v) => v.columnName === "C_1")[0]?.value === "Да").toBeTrue();
   });
 
   test("Блокируем тестовый экземпляр", async () => {
