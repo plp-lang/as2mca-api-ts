@@ -5,10 +5,10 @@ import type { Control, Method, MethodParameter, MethodVariable } from "../src/mo
 describe("Операции", () => {
   const ctx = context();
 
-  let methods: Method[] = [];
-  let controls: Control[] = [];
-  let params: MethodParameter[] = [];
-  let vars: MethodVariable[] = [];
+  const methods: Method[] = [];
+  const controls: Control[] = [];
+  const params: MethodParameter[] = [];
+  const vars: MethodVariable[] = [];
 
   test("reqeust `classMethodsGet`", async () => {
     const { client, sessionId } = ctx;

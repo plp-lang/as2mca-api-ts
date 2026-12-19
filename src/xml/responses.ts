@@ -73,7 +73,7 @@ export type ResponseBody =
  * Все ключи вариантов объединения `T`.
  * @category Utility
  */
-export type KeysOfUnion<T> = T extends any ? keyof T : never;
+export type KeysOfUnion<T> = T extends unknown ? keyof T : never;
 
 /**
  * Имена элементов, предусмотренных типом `ResponseBody`.
@@ -85,7 +85,9 @@ export type ResponseKey = KeysOfUnion<ResponseBody>;
  * Вспомогательный тип: извлекает тип значения из `ResponseBody` по ключу `K`
  * @category XML
  */
-export type ResponseValue<K extends ResponseKey> = K extends any ? Extract<ResponseBody, Record<K, any>>[K] : never;
+export type ResponseValue<K extends ResponseKey> = K extends unknown
+  ? Extract<ResponseBody, Record<K, unknown>>[K]
+  : never;
 
 /**
  * Ответ "Not Found" (пустой).
@@ -801,16 +803,7 @@ export interface Column {
  * @category XML
  */
 export type ColumnBase =
-  | "MEMO"
-  | "DATE"
-  | "STRING"
-  | "NUMBER"
-  | "BOOLEAN"
-  | "REFERENCE"
-  | "COLLECTION"
-  | "OLE"
-  | "NULL"
-  | "STATE";
+  "MEMO" | "DATE" | "STRING" | "NUMBER" | "BOOLEAN" | "REFERENCE" | "COLLECTION" | "OLE" | "NULL" | "STATE";
 
 /**
  * Выравнивание.

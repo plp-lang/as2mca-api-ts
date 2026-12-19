@@ -252,7 +252,10 @@ export class Client {
    */
   public async userProfilePropertyGet(sessionId: string, propertyName: string): Promise<string> {
     const result = await this.api("UserProfileProperty", {
-      UserProfilePropertyGet: { "@SessionID": sessionId, "@PropertyName": propertyName },
+      UserProfilePropertyGet: {
+        "@SessionID": sessionId,
+        "@PropertyName": propertyName,
+      },
     });
     return result["@Value"];
   }
@@ -356,7 +359,9 @@ export class Client {
    * - {@link UnexpectedResponseError}: Если структура ответа не соответствует ожидаемой
    */
   public async protocolInfoGet(): Promise<string> {
-    const { "@Version": version } = await this.api("ProtocolInfo", { ProtocolInfoGet: {} });
+    const { "@Version": version } = await this.api("ProtocolInfo", {
+      ProtocolInfoGet: {},
+    });
     return version;
   }
 
@@ -479,7 +484,10 @@ export class Client {
     const settings = await this.api("Settings", {
       SystemSettingsGet: { "@SessionID": sessionId },
     });
-    return normalizeArray(settings.Setting).map((v) => ({ name: v["@Name"], value: v["@Value"] }));
+    return normalizeArray(settings.Setting).map((v) => ({
+      name: v["@Name"],
+      value: v["@Value"],
+    }));
   }
 
   /**
@@ -532,7 +540,9 @@ export class Client {
    * - {@link UnexpectedResponseError}: Если структура ответа не соответствует ожидаемой
    */
   public async authenticationUrlGet(): Promise<string> {
-    const { "@URL": url } = await this.api("AuthenticationURL", { AuthenticationURLGet: {} });
+    const { "@URL": url } = await this.api("AuthenticationURL", {
+      AuthenticationURLGet: {},
+    });
     return url;
   }
 
@@ -586,7 +596,10 @@ export class Client {
    */
   public async systemOptionEnabledCheck(sessionId: string, optionName: string): Promise<boolean> {
     const result = await this.api("OptionInfo", {
-      SystemOptionEnabledCheck: { "@SessionID": sessionId, "@OptionName": optionName },
+      SystemOptionEnabledCheck: {
+        "@SessionID": sessionId,
+        "@OptionName": optionName,
+      },
     });
     return normalizeBool(result["@Enabled"]);
   }
@@ -614,7 +627,10 @@ export class Client {
    */
   public async systemInfoGet(sessionId: string, parameterName: string): Promise<string | undefined> {
     const { "@Value": value } = await this.api("SystemInfo", {
-      SystemInfoGet: { "@SessionID": sessionId, "@ParameterName": parameterName },
+      SystemInfoGet: {
+        "@SessionID": sessionId,
+        "@ParameterName": parameterName,
+      },
     });
     return normalizeString(value);
   }
@@ -675,7 +691,11 @@ export class Client {
     attribute_name: string,
   ): Promise<string | undefined> {
     const { "@Value": value } = await this.api("Attribute", {
-      SystemContextGet: { "@SessionID": sessionId, "@Namespace": namespace, "@AttributeName": attribute_name },
+      SystemContextGet: {
+        "@SessionID": sessionId,
+        "@Namespace": namespace,
+        "@AttributeName": attribute_name,
+      },
     });
     return normalizeString(value);
   }
@@ -855,7 +875,10 @@ export class Client {
    */
   public async embeddedInteractionGetResource(sessionId: string, error_response_type?: string): Promise<string> {
     const { "@URL": url } = await this.api("StreamData", {
-      EmbeddedInteractionGetResource: { "@SessionID": sessionId, "@ErrorResponseType": error_response_type },
+      EmbeddedInteractionGetResource: {
+        "@SessionID": sessionId,
+        "@ErrorResponseType": error_response_type,
+      },
     });
     return url;
   }
@@ -1087,7 +1110,11 @@ export class Client {
     const states = await this.api("States", {
       ClassStatesGet: { "@SessionID": sessionId, "@ClassID": classId },
     });
-    return normalizeArray(states.State).map((v) => ({ id: v["@ID"], name: v["@Name"], indexUse: v["@IndexUse"] }));
+    return normalizeArray(states.State).map((v) => ({
+      id: v["@ID"],
+      name: v["@Name"],
+      indexUse: v["@IndexUse"],
+    }));
   }
 
   /**
@@ -1108,7 +1135,10 @@ export class Client {
    */
   public async classNeedCollectionIdCheck(sessionId: string, classId: string): Promise<boolean> {
     const { "@Value": isCheck } = await this.api("CheckResult", {
-      ClassNeedCollectionIDCheck: { "@SessionID": sessionId, "@ClassID": classId },
+      ClassNeedCollectionIDCheck: {
+        "@SessionID": sessionId,
+        "@ClassID": classId,
+      },
     });
     return normalizeBool(isCheck);
   }
@@ -1568,7 +1598,10 @@ export class Client {
     return {
       debugText,
       objectId,
-      controlsStates: normalizeArray(ControlsStates?.ControlState).map((v) => ({ id: v["@ID"], value: v["@Value"] })),
+      controlsStates: normalizeArray(ControlsStates?.ControlState).map((v) => ({
+        id: v["@ID"],
+        value: v["@Value"],
+      })),
     };
   }
 
@@ -1602,7 +1635,10 @@ export class Client {
         "@GetDebugText": params.getDebugText ?? false,
         "@OptimizedGridUpdates": params.optimizedGridUpdates ?? false,
         ControlsStates: {
-          ControlState: normalizeArray(params.controlsStates).map((v) => ({ "@ID": v.id, "@Value": v.value })),
+          ControlState: normalizeArray(params.controlsStates).map((v) => ({
+            "@ID": v.id,
+            "@Value": v.value,
+          })),
         },
         PLPCallParameters: {
           PLPCallParameter: normalizeArray(params.plpCallParameters).map((e) => ({
@@ -1615,7 +1651,10 @@ export class Client {
     return {
       debugText,
       objectId,
-      controlsStates: normalizeArray(ControlsStates?.ControlState).map((v) => ({ id: v["@ID"], value: v["@Value"] })),
+      controlsStates: normalizeArray(ControlsStates?.ControlState).map((v) => ({
+        id: v["@ID"],
+        value: v["@Value"],
+      })),
     };
   }
 
@@ -1642,7 +1681,10 @@ export class Client {
         "@DoCommit": params.doCommit ?? true,
         "@OptimizedGridUpdates": params.optimizedGridUpdates ?? false,
         ControlsStates: {
-          ControlState: normalizeArray(params.controlsStates).map((v) => ({ "@ID": v.id, "@Value": v.value })),
+          ControlState: normalizeArray(params.controlsStates).map((v) => ({
+            "@ID": v.id,
+            "@Value": v.value,
+          })),
         },
         PLPCallParameters: {
           PLPCallParameter: normalizeArray(params.plpCallParameters).map((e) => ({
@@ -1654,7 +1696,10 @@ export class Client {
     });
     return {
       value,
-      controlsStates: normalizeArray(ControlsStates?.ControlState).map((v) => ({ id: v["@ID"], value: v["@Value"] })),
+      controlsStates: normalizeArray(ControlsStates?.ControlState).map((v) => ({
+        id: v["@ID"],
+        value: v["@Value"],
+      })),
     };
   }
 
@@ -1785,7 +1830,10 @@ export class Client {
       },
     });
     return normalizeArray(columns.Row).map((v) =>
-      normalizeArray(v.RowItem).map((v) => ({ columnName: v["@ColumnName"], value: v["@Value"] })),
+      normalizeArray(v.RowItem).map((v) => ({
+        columnName: v["@ColumnName"],
+        value: v["@Value"],
+      })),
     );
   }
 
@@ -1853,7 +1901,10 @@ export class Client {
     const { "@Message": msg } = await this.api("LockResult", {
       ObjectsLock: {
         "@SessionID": sessionId,
-        Object: objects.map((obj) => ({ "@ID": obj.id, "@ClassID": obj.classId })),
+        Object: objects.map((obj) => ({
+          "@ID": obj.id,
+          "@ClassID": obj.classId,
+        })),
       },
     });
     return normalizeString(msg);
@@ -1928,7 +1979,7 @@ export class Client {
 
     const foundKey = normalizeArray(expectedKey).find((k) => k in root);
     if (foundKey) {
-      return (root as Record<string, any>)[foundKey] as xml.ResponseValue<K>;
+      return (root as Record<string, unknown>)[foundKey] as xml.ResponseValue<K>;
     }
 
     throw new UnexpectedResponseError(body);
@@ -2062,8 +2113,20 @@ export const normalizeString = (value: string | undefined): string | undefined =
  */
 const buildEntity = (e: PLPEntity): xml.PLPEntity => {
   if ("constant" in e) return { PLPConstant: { "@Value": e.constant.value } };
-  if ("parameter" in e) return { PLPParameter: { "@MethodID": e.parameter.methodId, "@Name": e.parameter.name } };
-  if ("variable" in e) return { PLPVariable: { "@MethodID": e.variable.methodId, "@Name": e.variable.name } };
+  if ("parameter" in e)
+    return {
+      PLPParameter: {
+        "@MethodID": e.parameter.methodId,
+        "@Name": e.parameter.name,
+      },
+    };
+  if ("variable" in e)
+    return {
+      PLPVariable: {
+        "@MethodID": e.variable.methodId,
+        "@Name": e.variable.name,
+      },
+    };
   throw new XmlSerializeError(`Неизвестный тип PLP: ${JSON.stringify(e)}`);
 };
 

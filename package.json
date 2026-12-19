@@ -52,25 +52,20 @@
     "./package.json": "./package.json"
   },
   "scripts": {
-    "dev": "bunup --watch",
-    "build": "bun update && bun check && bun run lint:fix && bun fmt && bun test && bun bunup",
-    "lint": "oxlint",
-    "lint:fix": "oxlint --fix --fix-suggestions",
+    "build": "bun check && bun lint && bun fmt --check && bun test && bun bunup",
     "upgrade": "bun update --latest",
-    "release": "bun lint:fix && bun fmt && bun test && bun run build && npm publish"
+    "release": "bun run build && npm publish"
   },
   "dependencies": {
     "fast-xml-builder": "^1.3.2",
     "fast-xml-parser": "^5.12.1",
     "fetch-cookie": "^3.2.0",
-    "tough-cookie": "^6.1.0"
+    "tough-cookie": "^6.1.1"
   },
   "devDependencies": {
     "@logtape/logtape": "^2.4.3",
     "@logtape/pretty": "^2.4.3",
-    "@types/bun": "^1.4.5",
-    "bunup": "^0.16.32",
-    "oxlint": "^1.97.0",
-    "typescript": "^7.0.2"
+    "@types/bun": "^1.5.0",
+    "bunup": "^0.16.32"
   }
 }

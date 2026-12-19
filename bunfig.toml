@@ -1,0 +1,14 @@
+[lint]
+typeAware = true
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+"@typescript-eslint/no-floating-promises" = "error"
+"@typescript-eslint/no-misused-promises" = "error"
+"import/no-cycle" = "warn"
+
+[fmt]
+ignorePatterns = ["docs/"]
+printWidth = 120

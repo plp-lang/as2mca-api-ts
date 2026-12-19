@@ -1,6 +1,6 @@
 import { beforeAll, afterAll } from "bun:test";
 
-import { getLogger, configure, getConsoleSink } from "@logtape/logtape";
+import { getLogger, configure, getConsoleSink, type LogLevel } from "@logtape/logtape";
 import { prettyFormatter } from "@logtape/pretty";
 
 import { Client, FetchHttpAdapter, type HttpAdapter, type HttpApiResponse, type HttpAuthBasicResponse } from "../src";
@@ -16,8 +16,16 @@ await configure({
     console: getConsoleSink({ formatter: prettyFormatter }),
   },
   loggers: [
-    { category: ["logtape", "meta"], sinks: ["console"], lowestLevel: "warning" },
-    { category: "as2mca-api", sinks: ["console"], lowestLevel: (Bun.env["AS2MCA_API_LOG_LEVEL"] as any) ?? "info" },
+    {
+      category: ["logtape", "meta"],
+      sinks: ["console"],
+      lowestLevel: "warning",
+    },
+    {
+      category: "as2mca-api",
+      sinks: ["console"],
+      lowestLevel: (Bun.env["AS2MCA_API_LOG_LEVEL"] ?? "info") as LogLevel,
+    },
   ],
 });
 
@@ -47,7 +55,7 @@ export class TestHttpAdapter implements HttpAdapter {
 }
 
 export function context(): Context {
-  let ctx: Context = {} as Context;
+  const ctx: Context = {} as Context;
 
   beforeAll(async () => {
     const url = Bun.env["AS2MCA_API_URL"] ?? "http://localhost:3000/platform2mca/";
@@ -154,7 +162,7 @@ export const DELETE_FP_TUNE = async (ctx: Context, id: string): Promise<string |
     objectId: [id],
   });
 
-  let { value } = await client.methodExecute(sessionId, {
+  const { value } = await client.methodExecute(sessionId, {
     methodId,
   });
 

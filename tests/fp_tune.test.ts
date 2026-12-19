@@ -44,7 +44,17 @@ describe("Создать и удалить экземпляр ::[FP_TUNE]", () =
       classId: CLASS_SHORT_NAME,
       viewShortName: VIEW_SHORT_NAME,
       orderBy: "C_2",
-      userFilter: { and: [{ caseInsensitiveFilter: { columnName: "C_2", operator: "=", value: TEST_OBJECT_VALUE } }] },
+      userFilter: {
+        and: [
+          {
+            caseInsensitiveFilter: {
+              columnName: "C_2",
+              operator: "=",
+              value: TEST_OBJECT_VALUE,
+            },
+          },
+        ],
+      },
     });
 
     expect(data).toBeArray();
@@ -147,7 +157,7 @@ describe("Создать и удалить экземпляр ::[FP_TUNE]", () =
     expect(data[0]?.find((v) => v.columnName === "C_2")?.value).toBe(TEST_OBJECT_VALUE);
 
     // Получаем ссылку на значения параметра
-    let value_ref = data[0]?.find((v) => v.columnName === "REF5")?.value;
+    const value_ref = data[0]?.find((v) => v.columnName === "REF5")?.value;
 
     // Находим колоку "Значения настройки" и class_id её значений
     const target_class_id = columns.find((v) => v.alias === "VALUES")?.targetClassId as string;

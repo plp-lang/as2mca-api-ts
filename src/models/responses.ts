@@ -503,16 +503,7 @@ export interface Column {
  * @category model
  */
 export type ColumnBase =
-  | "MEMO"
-  | "DATE"
-  | "STRING"
-  | "NUMBER"
-  | "BOOLEAN"
-  | "REFERENCE"
-  | "COLLECTION"
-  | "OLE"
-  | "NULL"
-  | "STATE";
+  "MEMO" | "DATE" | "STRING" | "NUMBER" | "BOOLEAN" | "REFERENCE" | "COLLECTION" | "OLE" | "NULL" | "STATE";
 
 /**
  * Выравнивание.

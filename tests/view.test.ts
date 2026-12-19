@@ -6,9 +6,9 @@ import type { Class, Column, View } from "../src/models";
 describe("Представления и колонки", () => {
   const ctx = context();
 
-  let classes: Class[] = [];
-  let views: View[] = [];
-  let columns: Column[] = [];
+  const classes: Class[] = [];
+  const views: View[] = [];
+  const columns: Column[] = [];
 
   test("request `classesGet`", async () => {
     const { client, sessionId } = ctx;
